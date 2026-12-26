@@ -41,3 +41,8 @@ Conferência visual em Chromium, desktop e celular. Verificações funcionais ap
 
 ## Publicação
 Esta revisão preserva o domínio e a hospedagem existentes. Publicar os arquivos na raiz da branch configurada no GitHub Pages. Após o envio, conferir o resultado do deployment e o domínio parceriza.com.br.
+
+
+## Pasta `gustavopacher/`
+
+Página independente, usada no link da bio do Instagram @gustavopacher (https://parceriza.com.br/gustavopacher/). Não remover nem renomear ao atualizar o site.
