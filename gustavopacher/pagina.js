@@ -26,5 +26,11 @@ if(s){
  s.querySelectorAll('.fila').forEach(function(f){var u=f.querySelector('ul');u.addEventListener('scroll',medir,{passive:true});f.querySelectorAll('.setas button').forEach(function(b){b.addEventListener('click',function(){u.scrollBy({left:b.dataset.d*u.clientWidth*.7,behavior:calmo?'auto':'smooth'})})})});
  addEventListener('resize',medir);var g;try{g=localStorage.getItem('vista')}catch(e){}ver(g==='lista'?'lista':'mosaico');
 }
+var ch=document.querySelector('.chips');
+if(ch){ch.hidden=false;var bs=[].slice.call(ch.querySelectorAll('button')),ac=[].slice.call(document.querySelectorAll('.gac .ac')),av=document.querySelector('.achou');
+ bs.forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.t,n=0;bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  ac.forEach(function(x){x.hidden=!!k&&x.dataset.tem!==k;if(!x.hidden)n++});
+  document.querySelectorAll('.gac').forEach(function(g){g.hidden=!g.querySelector('.ac:not([hidden])')});
+  av.textContent=k?(n===1?'1 acordo':n+' acordos')+' com essa característica.':''})})}
 var a=window.ANCORAS;if(a&&a[location.hash.slice(1)])location.replace(a[location.hash.slice(1)]);
 })();
