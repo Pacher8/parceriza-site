@@ -26,6 +26,10 @@ if(s){
  s.querySelectorAll('.fila').forEach(function(f){var u=f.querySelector('ul');u.addEventListener('scroll',medir,{passive:true});f.querySelectorAll('.setas button').forEach(function(b){b.addEventListener('click',function(){u.scrollBy({left:b.dataset.d*u.clientWidth*.7,behavior:calmo?'auto':'smooth'})})})});
  addEventListener('resize',medir);var g;try{g=localStorage.getItem('vista')}catch(e){}ver(g==='lista'?'lista':'mosaico');
 }
+document.querySelectorAll('.ed[data-fim]').forEach(function(x){var f=new Date(x.dataset.fim),h=new Date(),s=x.querySelector('.falta');
+ if(h>=f){x.classList.add('fechou');s.textContent='Prazo encerrado. Veja se foi prorrogado';return}
+ function dia(d){return Date.parse(d.toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'}))}
+ var n=Math.round((dia(f)-dia(h))/864e5);s.textContent=n===0?'Termina hoje':n===1?'Falta 1 dia':'Faltam '+n+' dias'});
 var ch=document.querySelector('.chips');
 if(ch){ch.hidden=false;var bs=[].slice.call(ch.querySelectorAll('button')),ac=[].slice.call(document.querySelectorAll('.gac .ac')),av=document.querySelector('.achou');
  bs.forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.t,n=0;bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
